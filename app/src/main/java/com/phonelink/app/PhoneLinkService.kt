@@ -47,6 +47,9 @@ class PhoneLinkService : Service() {
             ctx.stopService(Intent(ctx, PhoneLinkService::class.java))
         }
 
+        /** Push an unsolicited event (e.g. a new notification) to the Worker. */
+        fun pushEvent(obj: JSONObject) { instance?.sendOut(obj) }
+
         /** Called by PopupActivity when the owner taps an answer button. */
         fun answerPrompt(promptId: String, value: String) {
             instance?.sendOut(JSONObject()
